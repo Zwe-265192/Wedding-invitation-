@@ -1,0 +1,319 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Padauk', sans-serif;
+}
+
+body {
+    background: #1a0a14;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ================= Background Image ================= */
+.bg-image {
+    position: fixed;
+    inset: 0;
+    background-image: url('bg-pattern.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(15px) brightness(0.25) saturate(1.2);
+    z-index: -2;
+}
+
+/* ================= Animated Liquid Background ================= */
+.liquid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    animation: floatBlob 12s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: #e8b4b8;
+    top: -100px;
+    left: -100px;
+}
+.blob-2 {
+    width: 450px;
+    height: 450px;
+    background: #d4af37;
+    bottom: 10%;
+    right: -120px;
+    animation-delay: -4s;
+}
+.blob-3 {
+    width: 350px;
+    height: 350px;
+    background: #8b1e3f;
+    top: 45%;
+    left: 30%;
+    animation-delay: -8s;
+}
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, -50px) scale(1.2); }
+}
+
+/* ================= Floating Petals ================= */
+.petals-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+.petal {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    opacity: 0.5;
+    animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.6; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ================= Invitation Container ================= */
+.invite-container {
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.ornament {
+    font-size: 22px;
+    color: #d4af37;
+    letter-spacing: 10px;
+    margin: 15px 0;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-radius: 28px;
+    padding: 40px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 30px;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    color: #e8c874;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+/* ================= Couple Photo Frame ================= */
+.couple-photo-frame {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 18px;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4af37, #e8b4b8, #8b1e3f);
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.55);
+    animation: pulsePhoto 2.5s ease-in-out infinite;
+}
+.couple-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #1a0a14;
+}
+@keyframes pulsePhoto {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 35px rgba(212, 175, 55, 0.55); }
+    50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(212, 175, 55, 0.8); }
+}
+
+.names {
+    font-family: 'Dancing Script', 'Padauk', cursive;
+    font-size: 36px;
+    color: #e8b4b8;
+    text-shadow: 0 0 20px rgba(232, 180, 184, 0.6);
+    margin-bottom: 10px;
+    outline: none;
+    cursor: text;
+}
+.names:focus {
+    border-bottom: 1px dashed #d4af37;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #f0d9d9;
+    margin-bottom: 20px;
+    outline: none;
+    cursor: text;
+}
+.subtitle:focus {
+    border-bottom: 1px dashed #d4af37;
+}
+
+.divider {
+    font-size: 20px;
+    color: #d4af37;
+    margin: 20px 0;
+}
+
+/* Info Blocks */
+.info-block {
+    margin: 18px 0;
+}
+.info-block .label {
+    font-size: 12px;
+    color: #d4af37;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+.info-block .value {
+    font-size: 16px;
+    color: #fff;
+    font-weight: 600;
+    outline: none;
+    cursor: text;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+.info-block .value:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+.info-block .value:focus {
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px dashed #d4af37;
+}
+
+/* Countdown */
+.countdown-box {
+    margin-top: 30px;
+    padding: 18px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+.countdown-label {
+    font-size: 12px;
+    color: #d4af37;
+    margin-bottom: 8px;
+}
+.countdown {
+    font-size: 24px;
+    font-weight: 800;
+    color: #e8b4b8;
+    letter-spacing: 1px;
+}
+
+/* RSVP Button */
+.rsvp {
+    margin-top: 28px;
+}
+.btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    color: #1a0a14;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 35px rgba(212, 175, 55, 0.65);
+}
+
+/* ================= Photo Gallery ================= */
+.photo-gallery {
+    margin-top: 25px;
+}
+.gallery-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: #d4af37;
+    margin-bottom: 18px;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+.photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.photo-item {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+.photo-item:hover {
+    transform: scale(1.04);
+}
+.photo-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Edit Hint */
+.edit-hint {
+    font-size: 12px;
+    color: #b096a0;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* Footer */
+footer {
+    margin-top: 25px;
+    color: #8a6a75;
+    font-size: 12px;
+}
+footer strong {
+    color: #d4af37;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .names { font-size: 28px; }
+    .countdown { font-size: 18px; }
+    .photo-item img { height: 140px; }
+    .couple-photo-frame { width: 110px; height: 110px; }
+}
